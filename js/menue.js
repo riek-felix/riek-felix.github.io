@@ -5,7 +5,7 @@
 // Mit items öffnet der Punkt ein Untermenü (Tropfen), ohne items führt er direkt zum ziel
 const MENU = [
   { label: 'Projekte', ziel: '#projekte', items: [['Alle', '#projektliste', 'alle'], ['3D-Druck', '#projektliste', '3d'], ['Webdesign', '#projektliste', 'web']] },
-  { label: 'Doku', ziel: 'schrift.html', items: [['Schrift', 'schrift.html'], ['Tropfen-Navbar', 'tropfen.html']] },
+  { label: 'Doku', ziel: 'schrift.html', items: [['Schrift', 'schrift.html'], ['Farben', 'farben.html'], ['Tropfen-Navbar', 'tropfen.html']] },
   { label: 'Über mich', ziel: '#ueber' },
 ];
 // Anker gehören zur Startseite. Von einer anderen Seite aus führt der Weg über index.html, das Thema steht dann in der Adresse

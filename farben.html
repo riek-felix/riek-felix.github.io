@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Farben · Felix</title>
+<meta name="description" content="Wie die Farben dieser Website entstanden sind: von Violett über Senfgelb zu Grün.">
+<!-- Vorschau beim Verschicken des Links, braucht volle Adressen -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://riek-felix.github.io/farben.html">
+<meta property="og:title" content="Die Farben · Felix">
+<meta property="og:description" content="Wie die Farben dieser Website entstanden sind: von Violett über Senfgelb zu Grün.">
+<meta property="og:image" content="https://riek-felix.github.io/images/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Porträt von Felix">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/tokens.css?v=12">
+<link rel="stylesheet" href="css/menue.css?v=7">
+<link rel="stylesheet" href="css/doku.css?v=4">
+<style>
+/* Start: Text, daneben das Auge */
+.start .container{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-8);align-items:center}
+.start h1{font-size:clamp(2.8rem,6.6vw,5.6rem);line-height:1.05;margin:var(--space-4) 0 var(--space-5)}
+.start .lead{margin:0}
+.auge .iris{fill:var(--accent)}
+.auge .strahl{stroke:var(--on-accent);stroke-width:3;stroke-linecap:round;opacity:.45}
+.auge .ring{stroke:var(--emph);stroke-width:5;stroke-linecap:round}
+.auge .pupille{fill:#111912}
+.auge .glanz{fill:var(--spark)}
+.auge .lid{fill:none;stroke:var(--text);stroke-width:8;stroke-linejoin:round}
+@media (max-width:900px){.start .container{grid-template-columns:1fr;gap:var(--space-6)}.auge{max-width:20rem}}
+
+/* Drei Anläufe: dieselbe kleine Seite, hell und dunkel */
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.minis figcaption{margin-top:var(--space-3);font-size:var(--fs-small);color:var(--text-muted)}
+@media (max-width:640px){.minis{grid-template-columns:1fr}}
+.mini *{transition:fill var(--dur-slow)}
+.mini text{font:700 46px var(--font-display)}
+.m-papier{fill:var(--papier);stroke:var(--line);stroke-width:2}
+.m-tinte{fill:var(--tinte)}
+.m-auf{fill:var(--auf)}
+.m-text{fill:var(--schrift)}
+.m-leise{fill:var(--schrift);opacity:.35}
+.m-betont{fill:var(--betont)}
+.m-spritzer{fill:var(--spritzer)}
+.anlauf-text{color:var(--text-muted);margin:var(--space-5) 0 0;max-width:40rem;min-height:5.2em}
+@media (max-width:640px){.anlauf-text{min-height:10em}}
+
+/* Sechs Paletten */
+.paletten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6);margin:0;padding:0;list-style:none}
+.paletten h3{margin:var(--space-4) 0 var(--space-1)}
+.paletten p{color:var(--text-muted);margin:0}
+.paletten .wahl h3{color:var(--emph)}
+.streifen{display:flex;height:6rem;border-radius:var(--radius-m);overflow:hidden}
+.streifen i{flex:1}
+.streifen i:first-child{flex:2.4}
+.wahl .streifen{outline:3px solid var(--emph);outline-offset:4px}
+@media (max-width:900px){.paletten{grid-template-columns:1fr 1fr;gap:var(--space-6) var(--space-5)}}
+@media (max-width:480px){.streifen{height:4.5rem}}
+
+/* Rollen */
+.rollen{margin:0;padding:0;list-style:none}
+.rollen li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:var(--space-4) var(--space-6);align-items:center;padding-block:var(--space-5);border-top:1px solid var(--line)}
+.rollen h3{margin:0 0 var(--space-1)}
+.rollen p{color:var(--text-muted);margin:0}
+.ton{display:flex;gap:var(--space-4);align-items:center}
+.ton > span{display:grid;gap:var(--space-1)}
+.ton b{font-weight:600;line-height:1.2}
+.ton code{font:500 var(--fs-label)/1 var(--font-mono);color:var(--text-muted)}
+.klecks{flex:none;width:4rem;aspect-ratio:1;border-radius:var(--blob-1);box-shadow:0 0 0 2px var(--line)}
+@media (max-width:760px){.rollen li{grid-template-columns:1fr 1fr}.rollen li > div:first-child{grid-column:1/-1}.ton{gap:var(--space-3)}.klecks{width:3rem}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo-filter"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
+
+<a class="logo" href="index.html" aria-label="Felix, zur Startseite">Felix<i aria-hidden="true"></i></a>
+<button class="theme-btn" id="theme-btn" aria-label="Farbschema wechseln">◐</button>
+
+<!-- Navbar Handy -->
+<button class="mnav-btn" id="mnav-btn" aria-label="Menü" aria-expanded="false" aria-controls="mnav"><span></span></button>
+<div class="mnav" id="mnav">
+  <div class="mnav-veil" id="mnav-veil"></div>
+  <svg class="mnav-blob" aria-hidden="true">
+    <path id="mnav-path"/><ellipse id="mnav-glob" rx="0" ry="0"/><g id="mnav-drops"></g>
+    <g id="mnav-sats"></g>
+  </svg>
+  <div class="mnav-inner">
+    <nav aria-label="Hauptnavigation" id="mnav-list"></nav>
+    <div class="mnav-extra"><button type="button" id="mnav-theme">◐ Hell / Dunkel</button></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="unscharf" filterUnits="userSpaceOnUse" x="-300" y="-200" width="940" height="760"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="zaeh" filterUnits="userSpaceOnUse" x="-300" y="-200" width="940" height="760"><feGaussianBlur stdDeviation="10"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+</svg>
+
+<main>
+
+  <section class="start" id="start">
+    <div class="container">
+      <div>
+        <p class="label">Die Farben dieser Website</p>
+        <h1>Grün wie meine Augen</h1>
+        <p class="lead">Und meine Lieblingsfarbe ist es auch. Trotzdem war die Seite vorher erst violett und dann senfgelb.</p>
+      </div>
+      <svg class="zeichnung auge" viewBox="0 0 400 260" role="img" aria-label="Gezeichnetes Auge mit grüner Iris">
+        <clipPath id="lid"><path d="M14 138C80 46 150 18 204 18C268 18 336 58 386 130C330 206 262 240 200 240C132 240 66 204 14 138Z"/></clipPath>
+        <g clip-path="url(#lid)"><circle class="iris" cx="200" cy="130" r="104"/><path class="strahl" d="M254.3 130.0L288.4 130.0M256.2 135.9L288.7 139.3M250.8 140.8L290.6 149.3M260.7 149.7L293.4 160.3M256.4 155.1L282.3 166.6M250.7 159.3L278.7 175.4M243.2 161.4L271.6 182.0M240.1 166.1L274.3 196.9M241.9 176.5L265.8 203.0M236.6 180.3L252.7 202.6M227.7 177.9L247.9 212.9M224.9 186.0L240.3 220.4M219.6 190.2L227.3 213.9M212.4 188.2L220.0 224.3M206.1 187.8L209.4 219.0M200.0 187.6L200.0 218.3M193.3 193.7L189.6 228.6M187.8 187.4L181.0 219.2M180.3 190.6L170.6 220.4M174.2 187.9L159.8 220.3M170.9 180.3L153.6 210.4M165.1 178.0L145.3 205.3M164.4 169.6L138.9 197.8M153.6 171.7L134.9 188.6M158.2 160.4L122.5 186.3M152.4 157.5L118.2 177.2M147.4 153.4L116.1 167.3M138.2 150.1L114.7 157.7M144.5 141.8L112.1 148.7M140.5 136.3L109.6 139.5M144.0 130.0L102.5 130.0M144.8 124.2L105.7 120.1M137.7 116.8L113.5 111.6M150.7 114.0L114.2 102.1M143.6 104.9L112.7 91.1M153.0 102.8L120.6 84.2M156.7 98.6L124.4 75.1M161.7 95.5L128.1 65.3M157.5 82.8L132.8 55.4M164.0 80.4L141.0 48.7M174.4 85.6L154.5 51.2M173.8 71.1L160.2 40.6M182.5 76.0L169.0 34.7M187.6 71.6L179.5 33.7M194.2 75.2L190.6 40.8M200.0 72.8L200.0 41.1M205.9 74.0L210.5 30.1M211.6 75.6L218.1 44.8M216.0 80.9L227.6 45.0M225.2 73.4L237.5 45.9M227.5 82.3L244.2 53.5M238.1 77.6L254.6 54.8M236.1 89.9L258.8 64.7M238.5 95.4L266.4 70.2M248.9 94.5L272.1 77.6M244.7 104.2L281.3 83.1M249.8 107.8L292.2 88.9M250.1 113.7L289.8 100.8M260.5 117.1L290.7 110.7M264.5 123.2L293.2 120.2"/><path class="ring" d="M236.4 130.0L258.7 130.0M233.2 134.8L258.3 138.4M235.0 140.3L262.8 148.4M240.6 148.5L254.6 154.9M228.1 148.1L247.6 160.6M227.5 153.8L242.3 166.6M223.7 157.4L242.7 179.3M218.9 159.4L229.0 175.2M219.1 171.8L225.3 185.4M213.2 175.0L216.5 186.3M206.5 175.1L208.8 191.5M200.0 174.1L200.0 193.4M194.3 169.5L192.3 183.7M189.9 164.5L181.6 192.6M181.1 171.5L172.6 190.0M179.6 161.7L166.4 182.3M171.1 163.4L159.4 176.9M166.4 159.1L154.4 169.5M164.5 152.8L147.3 163.8M166.6 145.3L140.0 157.4M155.5 143.1L148.1 145.2M153.9 136.6L134.2 139.5M157.6 130.0L146.4 130.0M154.9 123.5L145.8 122.2M155.3 116.9L140.2 112.4M169.2 115.9L149.7 107.0M164.8 107.4L148.7 97.0M167.2 101.5L150.1 86.8M176.4 102.7L165.3 89.9M175.2 91.4L171.2 85.3M181.2 88.8L177.3 80.3M187.5 87.5L182.0 68.6M193.6 85.2L191.4 69.9M200.0 84.7L200.0 74.2M206.0 88.0L208.2 73.0M212.8 86.4L218.0 68.8M216.5 94.0L225.1 75.1M218.0 101.9L228.9 85.0M227.1 98.8L239.2 84.8M234.1 100.5L246.5 89.7M229.4 111.1L248.9 98.6M239.8 111.8L254.9 104.9M231.8 120.7L262.1 111.8M244.1 123.7L253.6 122.3"/><circle class="pupille" cx="200" cy="130" r="40"/><circle class="glanz" cx="232" cy="96" r="15"/></g>
+        <path class="lid" d="M14 138C80 46 150 18 204 18C268 18 336 58 386 130C330 206 262 240 200 240C132 240 66 204 14 138Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Navbar Desktop -->
+  <div class="nav-dock">
+    <nav class="nav-stage" aria-label="Hauptnavigation">
+      <div class="nav-goo" id="nav-goo" aria-hidden="true">
+        <svg class="nav-bar" width="520" height="100"><path id="nav-bar-path"/></svg>
+        <svg class="nav-panel" id="nav-panel" width="260" height="300"><path id="nav-panel-path"/></svg>
+      </div>
+      <div class="nav-items" id="nav-items"></div>
+      <div class="nav-sub" id="nav-sub"></div>
+    </nav>
+  </div>
+
+  <section id="anlaeufe">
+    <div class="container">
+      <div class="kopf">
+        <h2>Drei Anläufe</h2>
+        <p>Dieselbe Seite, dreimal anders. Klick dich durch.</p>
+      </div>
+      <div class="tafel">
+        <div class="minis" id="minis">
+          <figure><svg class="zeichnung mini" data-modus="hell" viewBox="0 0 420 260" aria-hidden="true">
+            <rect class="m-papier" x="1" y="1" width="418" height="258" rx="20"/>
+            <path class="m-tinte" d="M330 118C368 96 408 118 400 160C396 196 362 214 328 204C292 194 282 164 296 142C304 128 314 126 330 118Z"/><circle class="m-spritzer" cx="284" cy="206" r="13"/>
+            <text class="m-text" x="34" y="112">Ich <tspan class="m-betont">baue</tspan></text><text class="m-text" x="34" y="160">Dinge.</text>
+            <rect class="m-leise" x="34" y="180" width="150" height="8" rx="4"/><rect class="m-leise" x="34" y="196" width="104" height="8" rx="4"/>
+            <rect class="m-tinte" x="110" y="22" width="200" height="30" rx="15"/><g class="m-auf"><rect x="132" y="34" width="38" height="6" rx="3"/><rect x="191" y="34" width="38" height="6" rx="3"/><rect x="250" y="34" width="38" height="6" rx="3"/></g>
+          </svg><figcaption>Hell</figcaption></figure>
+          <figure><svg class="zeichnung mini" data-modus="dunkel" viewBox="0 0 420 260" aria-hidden="true">
+            <rect class="m-papier" x="1" y="1" width="418" height="258" rx="20"/>
+            <path class="m-tinte" d="M330 118C368 96 408 118 400 160C396 196 362 214 328 204C292 194 282 164 296 142C304 128 314 126 330 118Z"/><circle class="m-spritzer" cx="284" cy="206" r="13"/>
+            <text class="m-text" x="34" y="112">Ich <tspan class="m-betont">baue</tspan></text><text class="m-text" x="34" y="160">Dinge.</text>
+            <rect class="m-leise" x="34" y="180" width="150" height="8" rx="4"/><rect class="m-leise" x="34" y="196" width="104" height="8" rx="4"/>
+            <rect class="m-tinte" x="110" y="22" width="200" height="30" rx="15"/><g class="m-auf"><rect x="132" y="34" width="38" height="6" rx="3"/><rect x="191" y="34" width="38" height="6" rx="3"/><rect x="250" y="34" width="38" height="6" rx="3"/></g>
+          </svg><figcaption>Dunkel</figcaption></figure>
+        </div>
+        <div class="wahl-zeile">
+          <div class="auswahl" id="anlauf" role="group" aria-label="Farben wählen">
+            <button type="button" aria-pressed="false">1 Violett</button>
+            <button type="button" aria-pressed="false">2 Senfgelb</button>
+            <button type="button" class="wahl" aria-pressed="true">3 Grün</button>
+          </div>
+        </div>
+        <p class="anlauf-text" id="anlauf-text" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flaeche" id="selten">
+    <div class="container">
+      <div class="kopf">
+        <h2>Farben, die man selten sieht</h2>
+        <p>Für den zweiten Anlauf standen sechs Paletten zur Wahl, die nicht nach typischer Website aussehen. Dabei blieb eine Idee hängen: farbiges Papier statt Weiß.</p>
+      </div>
+      <ul class="paletten">
+        <li><div class="streifen" aria-hidden="true"><i style="background:#F1EDE2"></i><i style="background:#FF48B0"></i><i style="background:#3D5588"></i><i style="background:#1C2133"></i></div><h3>Riso</h3><p>Neonpink und Federblau</p></li>
+        <li class="wahl"><div class="streifen" aria-hidden="true"><i style="background:#E8B74A"></i><i style="background:#5B1A4A"></i><i style="background:#E94B6F"></i><i style="background:#2A0F22"></i></div><h3>Senfpapier <span class="genommen" role="img" aria-label="Genommen" title="Genommen"></span></h3><p>Senf, Aubergine und Rosa</p></li>
+        <li><div class="streifen" aria-hidden="true"><i style="background:#ECE4D8"></i><i style="background:#7A1E2C"></i><i style="background:#A98FE0"></i><i style="background:#24141A"></i></div><h3>Ochsenblut</h3><p>Knochenweiß, Rotbraun und Flieder</p></li>
+        <li><div class="streifen" aria-hidden="true"><i style="background:#DCE3BF"></i><i style="background:#6D2E5B"></i><i style="background:#E04A2C"></i><i style="background:#1E2414"></i></div><h3>Pistazie</h3><p>Pistazie, Pflaume und Zinnober</p></li>
+        <li><div class="streifen" aria-hidden="true"><i style="background:#F5E9DF"></i><i style="background:#E8705A"></i><i style="background:#1F5C49"></i><i style="background:#13261F"></i></div><h3>Tanne</h3><p>Creme, Lachs und Tannengrün</p></li>
+        <li><div class="streifen" aria-hidden="true"><i style="background:#E9E3D9"></i><i style="background:#96587A"></i><i style="background:#9A9E22"></i><i style="background:#241B20"></i></div><h3>Malve</h3><p>Steingrau, Malve und Oliv</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="aufgaben">
+    <div class="container">
+      <div class="kopf">
+        <h2>Jede Farbe hat eine Aufgabe</h2>
+        <p>Das farbige Papier ist geblieben, nur in Moos statt Senf. Im Dunkeln tauscht Moos die Rolle und wird vom Papier zur Tinte.</p>
+      </div>
+      <ul class="rollen">
+        <li><div><h3>Papier</h3><p>Darauf liegt alles.</p></div><div class="ton"><i class="klecks" style="background:#C7D29E" aria-hidden="true"></i><span><span class="label">Hell</span><b>Moos</b><code>#C7D29E</code></span></div><div class="ton"><i class="klecks" style="background:#111912" aria-hidden="true"></i><span><span class="label">Dunkel</span><b>Waldnacht</b><code>#111912</code></span></div></li>
+        <li><div><h3>Tinte</h3><p>Menü, Knöpfe und Kleckse.</p></div><div class="ton"><i class="klecks" style="background:#1F4D36" aria-hidden="true"></i><span><span class="label">Hell</span><b>Waldgrün</b><code>#1F4D36</code></span></div><div class="ton"><i class="klecks" style="background:#A9CC7F" aria-hidden="true"></i><span><span class="label">Dunkel</span><b>Moos</b><code>#A9CC7F</code></span></div></li>
+        <li><div><h3>Text</h3><p>Zum Lesen, weicher als Schwarz.</p></div><div class="ton"><i class="klecks" style="background:#2A1C12" aria-hidden="true"></i><span><span class="label">Hell</span><b>Espresso</b><code>#2A1C12</code></span></div><div class="ton"><i class="klecks" style="background:#E5ECD0" aria-hidden="true"></i><span><span class="label">Dunkel</span><b>Helles Moos</b><code>#E5ECD0</code></span></div></li>
+        <li><div><h3>Hervorhebung</h3><p>Für das, was auffallen soll.</p></div><div class="ton"><i class="klecks" style="background:#94501F" aria-hidden="true"></i><span><span class="label">Hell</span><b>Kupfer</b><code>#94501F</code></span></div><div class="ton"><i class="klecks" style="background:#D69B5E" aria-hidden="true"></i><span><span class="label">Dunkel</span><b>Helles Kupfer</b><code>#D69B5E</code></span></div></li>
+        <li><div><h3>Spritzer</h3><p>Ganz sparsam, für kleine Punkte.</p></div><div class="ton"><i class="klecks" style="background:#1C7FAA" aria-hidden="true"></i><span><span class="label">Hell</span><b>Eisvogel</b><code>#1C7FAA</code></span></div><div class="ton"><i class="klecks" style="background:#5BB3DA" aria-hidden="true"></i><span><span class="label">Dunkel</span><b>Heller Eisvogel</b><code>#5BB3DA</code></span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="flaeche" id="weiter">
+    <div class="container">
+      <div class="ende" style="margin-top:0"><a class="btn btn--primary" href="tropfen.html">Wie das Menü entstand</a><a class="btn" href="index.html">Zur Startseite</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container"><span>© 2026 Felix</span><span><a class="link link--auf-akzent" href="#start">Nach oben</a> · <a class="link link--auf-akzent" href="datenschutz.html">Datenschutz</a></span></div>
+</footer>
+
+<script src="js/menue.js?v=11"></script>
+<script>
+/* Farben der drei Anläufe, Reihenfolge: Papier, Tinte, auf Tinte, Schrift, betont, Spritzer */
+(() => {
+  const NAMEN = ['papier', 'tinte', 'auf', 'schrift', 'betont', 'spritzer'];
+  const ANLAEUFE = [
+    { hell: '#F7F4EE #534AB7 #EEEDFE #1E1B2E #534AB7 #E85A38', dunkel: '#15131C #7F77DD #15131C #F2EFF8 #7F77DD #F2795A',
+      text: 'Das Violett kam aus meiner ersten Navbar, dazu kleine Spritzer in Koralle. Heller Hintergrund und eine kräftige Farbe: So sehen viele Websites aus.' },
+    { hell: '#E8B74A #5B1A4A #F2CD73 #2A0F22 #B8284E #E94B6F', dunkel: '#1C1016 #E8B74A #1C1016 #F6E6C8 #E8B74A #F7708F',
+      text: 'Magenta und Senf war meine spontane Idee, sah mir aber noch zu sehr nach Website aus. Also wurde der Senf zum Papier und das Magenta zu dunkler Aubergine.' },
+    { hell: '#C7D29E #1F4D36 #DCE4BC #2A1C12 #94501F #1C7FAA', dunkel: '#111912 #A9CC7F #111912 #E5ECD0 #D69B5E #5BB3DA',
+      text: 'Zwei Tage später wollte ich die Seite in Grün, Braun und Blau sehen, weil Grün meine Augen- und Lieblingsfarbe ist. Daraus wurden Moos, Erde und Eisvogel. Dabei ist es geblieben.' },
+  ];
+  const knoepfe = [...document.querySelectorAll('#anlauf button')], text = document.getElementById('anlauf-text');
+  function zeige(i) {
+    knoepfe.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    document.querySelectorAll('#minis .mini').forEach(svg => ANLAEUFE[i][svg.dataset.modus].split(' ').forEach((f, k) => svg.style.setProperty('--' + NAMEN[k], f)));
+    text.textContent = ANLAEUFE[i].text;
+  }
+  knoepfe.forEach((b, i) => b.addEventListener('click', () => zeige(i)));
+  zeige(2);
+})();
+</script>
+</body>
+</html>
