@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Tropfen-Navbar · Felix</title>
+<meta name="description" content="Wie das Menü dieser Website entstanden ist: vom fallenden Tropfen bis zum Klecks.">
+<link rel="stylesheet" href="css/tokens.css?v=12">
+<link rel="stylesheet" href="css/menue.css?v=7">
+<link rel="stylesheet" href="css/doku.css?v=4">
+<style>
+/* Start: Text, daneben ein eingefrorener Tropfen */
+.start .container{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-8);align-items:center}
+.start h1{font-size:clamp(2.8rem,6.6vw,5.6rem);line-height:1.05;margin:var(--space-4) 0 var(--space-5)}
+.start .lead{margin:0}
+.start .zeichnung{max-width:26rem;margin-inline:auto}
+.nur-handy{display:none}
+@media (max-width:900px){.start .container{grid-template-columns:1fr}.start .zeichnung{display:none}}
+@media (max-width:640px){.nur-handy{display:inline}.nur-breit{display:none}}
+
+/* Fünf Anläufe: ein Knopf, der das Menü öffnet und schließt */
+.buehne{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:var(--radius-m)}
+.buehne svg{height:clamp(16rem,46vw,21rem);pointer-events:none}
+.buehne [data-t="ziel"]{pointer-events:all}   /* nur die Leiste reagiert auf das Überfahren */
+.zeichnung text{fill:var(--on-accent);text-anchor:middle;font:500 14px var(--font-body)}
+.zeichnung .leiste-text{font:700 17px var(--font-display);letter-spacing:.02em}
+.zeichnung .eintraege{opacity:0;transition:opacity .15s}
+.zeichnung .eintraege.da{opacity:1;transition:opacity .25s}
+.anlauf-text{color:var(--text-muted);margin:var(--space-5) 0 0;max-width:40rem;min-height:5.4em}
+@media (max-width:640px){.anlauf-text{min-height:8.2em}}
+
+/* Vier Plätze für die Leiste */
+.plaetze{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6);margin:0;padding:0;list-style:none}
+.plaetze h3{margin:var(--space-4) 0 var(--space-2)}
+.plaetze p{color:var(--text-muted);margin:0}
+@media (max-width:900px){.plaetze{grid-template-columns:1fr 1fr;gap:var(--space-6) var(--space-5)}}
+.schirm{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.zeile{fill:var(--line)}
+.plaetze .fl{fill:var(--text-muted)}
+.plaetze .wahl .fl{fill:var(--emph)}
+.weg{fill:none;stroke:var(--emph);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.handy{max-height:26rem}
+.handy .auf{fill:var(--on-accent)}
+.handy .auf2{fill:var(--on-accent);opacity:.16}
+.handy .knopf{fill:var(--spark)}
+.handy .kreuz{stroke:var(--on-spark);stroke-width:2.5;stroke-linecap:round}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo-filter"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
+
+<a class="logo" href="index.html" aria-label="Felix, zur Startseite">Felix<i aria-hidden="true"></i></a>
+<button class="theme-btn" id="theme-btn" aria-label="Farbschema wechseln">◐</button>
+
+<!-- Navbar Handy -->
+<button class="mnav-btn" id="mnav-btn" aria-label="Menü" aria-expanded="false" aria-controls="mnav"><span></span></button>
+<div class="mnav" id="mnav">
+  <div class="mnav-veil" id="mnav-veil"></div>
+  <svg class="mnav-blob" aria-hidden="true">
+    <path id="mnav-path"/><ellipse id="mnav-glob" rx="0" ry="0"/><g id="mnav-drops"></g>
+    <g id="mnav-sats"></g>
+  </svg>
+  <div class="mnav-inner">
+    <nav aria-label="Hauptnavigation" id="mnav-list"></nav>
+    <div class="mnav-extra"><button type="button" id="mnav-theme">◐ Hell / Dunkel</button></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="unscharf" filterUnits="userSpaceOnUse" x="-300" y="-200" width="940" height="760"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="zaeh" filterUnits="userSpaceOnUse" x="-300" y="-200" width="940" height="760"><feGaussianBlur stdDeviation="10"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+</svg>
+
+<main>
+
+  <section class="start" id="start">
+    <div class="container">
+      <div>
+        <p class="label">Das Menü dieser Website</p>
+        <h1>Ein Menü, das tropft</h1>
+        <p class="lead">Ich wollte eine Navbar, bei der das Untermenü wie ein Tropfen aus der Leiste fließt. <span class="nur-breit">Unten hängt sie: Klick einfach auf „Projekte“.</span><span class="nur-handy">Auf dem Handy steckt sie im Knopf unten rechts.</span></p>
+      </div>
+      <svg class="zeichnung" id="standbild" role="img" aria-label="Eingefrorener Moment: Ein Tropfen schießt aus der Leiste und spritzt"></svg>
+    </div>
+  </section>
+
+  <!-- Navbar Desktop -->
+  <div class="nav-dock">
+    <nav class="nav-stage" aria-label="Hauptnavigation">
+      <div class="nav-goo" id="nav-goo" aria-hidden="true">
+        <svg class="nav-bar" width="520" height="100"><path id="nav-bar-path"/></svg>
+        <svg class="nav-panel" id="nav-panel" width="260" height="300"><path id="nav-panel-path"/></svg>
+      </div>
+      <div class="nav-items" id="nav-items"></div>
+      <div class="nav-sub" id="nav-sub"></div>
+    </nav>
+  </div>
+
+  <section id="anlaeufe">
+    <div class="container">
+      <div class="kopf">
+        <h2>Fünf Anläufe</h2>
+        <p>Bis sie sich richtig angefühlt hat, hat es ein paar Versuche gebraucht. Klick dich durch.</p>
+      </div>
+      <div class="tafel">
+        <button class="buehne" id="buehne" type="button" aria-label="Beispielmenü" aria-expanded="false"><svg class="zeichnung" aria-hidden="true"></svg></button>
+        <div class="wahl-zeile">
+          <div class="auswahl" id="anlauf" role="group" aria-label="Anlauf wählen">
+            <button type="button" aria-pressed="false">1 Tropfen</button>
+            <button type="button" aria-pressed="false">2 Hals</button>
+            <button type="button" aria-pressed="false">3 Spritzer</button>
+            <button type="button" aria-pressed="false">4 Physik</button>
+            <button type="button" class="wahl" aria-pressed="true">5 Klecks</button>
+          </div>
+        </div>
+        <p class="anlauf-text" id="anlauf-text" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flaeche" id="trick">
+    <div class="container">
+      <div class="kopf">
+        <h2>Der Trick dahinter</h2>
+        <p>Echte Flüssigkeit wird hier nicht berechnet. Es sind einfache Formen und ein Filter.</p>
+      </div>
+      <ol class="schritte">
+        <li><svg class="zeichnung" data-filter="" role="img" aria-label="Eine Leiste und ein Kreis mit einer Lücke dazwischen"></svg><h3>Formen</h3><p>Die Leiste und ein Kreis. Dazwischen ist noch eine Lücke.</p></li>
+        <li><svg class="zeichnung" data-filter="unscharf" role="img" aria-label="Beide Formen unscharf, die Ränder laufen ineinander"></svg><h3>Unschärfe</h3><p>Alles wird weichgezeichnet. Die Ränder laufen ineinander.</p></li>
+        <li><svg class="zeichnung" data-filter="zaeh" role="img" aria-label="Leiste und Kreis sind zu einer zähen Form verschmolzen"></svg><h3>Kontrast</h3><p>Dann wird der Rand wieder hart. Wo sich beide berührt haben, bleibt ein Hals stehen.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="platz">
+    <div class="container">
+      <div class="kopf">
+        <h2>Wohin mit der Leiste?</h2>
+        <p>Auch der Platz stand nicht sofort fest. Vier Varianten habe ich ausprobiert.</p>
+      </div>
+      <ol class="plaetze">
+        <li><svg class="zeichnung" viewBox="0 0 200 130" aria-hidden="true"><rect class="schirm" x="1" y="1" width="198" height="128" rx="12"/><rect class="zeile" x="18" y="62" width="90" height="10" rx="5"/><rect class="zeile" x="18" y="80" width="60" height="6" rx="3"/><rect class="fl" x="50" y="12" width="100" height="14" rx="7"/></svg><h3>Oben</h3><p>Der übliche Platz, aber dort sollte mein Name hin.</p></li>
+        <li><svg class="zeichnung" viewBox="0 0 200 130" aria-hidden="true"><rect class="schirm" x="1" y="1" width="198" height="128" rx="12"/><rect class="zeile" x="18" y="42" width="90" height="10" rx="5"/><rect class="zeile" x="18" y="60" width="60" height="6" rx="3"/><rect class="fl" x="50" y="104" width="100" height="14" rx="7"/></svg><h3>Unten</h3><p>Oben ist Platz für den Namen. Die Leiste klebt fest am unteren Rand.</p></li>
+        <li><svg class="zeichnung" viewBox="0 0 200 130" aria-hidden="true"><rect class="schirm" x="1" y="1" width="198" height="128" rx="12"/><rect class="zeile" x="62" y="42" width="90" height="10" rx="5"/><rect class="zeile" x="62" y="60" width="60" height="6" rx="3"/><rect class="fl" x="12" y="25" width="26" height="80" rx="13"/></svg><h3>Links</h3><p>Senkrecht am Rand, erst mit hochkantem, dann mit waagrechtem Text.</p></li>
+        <li class="wahl"><svg class="zeichnung" viewBox="0 0 200 130" aria-hidden="true"><rect class="schirm" x="1" y="1" width="198" height="128" rx="12"/><rect class="zeile" x="18" y="46" width="90" height="10" rx="5"/><rect class="zeile" x="18" y="64" width="60" height="6" rx="3"/><rect class="fl" x="50" y="104" width="100" height="14" rx="7"/><rect class="fl" x="50" y="12" width="100" height="14" rx="7" opacity=".3"/><path class="weg" d="M172 111V22M165 30l7-8 7 8"/></svg><h3>Beides <span class="genommen" role="img" aria-label="Genommen" title="Genommen"></span></h3><p>Sie startet unten, wandert beim Scrollen mit und bleibt oben kleben. So ist es geblieben.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="flaeche" id="handy">
+    <div class="container zwei">
+      <div class="kopf">
+        <h2>Am Handy wird es ein Klecks</h2>
+        <p>Für die Leiste ist dort kein Platz. Stattdessen schießt die Farbe aus einem Knopf, platscht in der Mitte auf und füllt fast den ganzen Bildschirm. Am Rand sieht man noch, was darunter liegt. Beim Schließen fließt alles in den Knopf zurück.</p>
+      </div>
+      <svg class="zeichnung handy" id="handy-bild" viewBox="0 0 200 400" role="img" aria-label="Handy, auf dem ein großer Klecks mit den Menüpunkten fast den ganzen Bildschirm füllt"></svg>
+    </div>
+  </section>
+
+  <section id="weiter">
+    <div class="container">
+      <div class="ende" style="margin-top:0"><a class="btn btn--primary" href="schrift.html">Wie die Schrift entstand</a><a class="btn" href="index.html">Zur Startseite</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container"><span>© 2026 Felix</span><span><a class="link link--auf-akzent" href="#start">Nach oben</a> · <a class="link link--auf-akzent" href="datenschutz.html">Datenschutz</a></span></div>
+</footer>
+
+<script src="js/menue.js?v=10"></script>
+<script src="js/tropfen.js?v=4"></script>
+</body>
+</html>

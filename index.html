@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felix · Medieninformatik, 3D-Druck, Webdesign</title>
+<meta name="description" content="Persönliche Website von Felix: Projekte aus 3D-Druck und Webdesign.">
+<link rel="stylesheet" href="css/tokens.css?v=12">
+<link rel="stylesheet" href="css/menue.css?v=7">
+<style>
+/* ====================== Seite ====================== */
+main{padding-top:80px}
+section{padding-block:var(--space-9)}
+.section-head{display:grid;gap:var(--space-2);margin-bottom:var(--space-7)}
+.section-head h2{margin:0}
+.section-head p{color:var(--text-muted);margin:0}
+section[id]{scroll-margin-top:90px}
+
+/* Die fünf Zeichen, gezeichnet wie die Schrift Kante (dicke Striche, gekappte Ecken). Je Bereich und Thema eins.
+   Einfache Klassen ohne Vorfahren, sonst greifen sie in <use> nicht */
+.z-s{fill:none;stroke:currentColor;stroke-width:15;stroke-linejoin:bevel}
+.z-f{fill:currentColor}
+.z-k{stroke:var(--emph)}.z-b{stroke:var(--spark)}
+.z-fk{fill:var(--emph)}.z-fb{fill:var(--spark)}
+.zeichen{display:block;width:clamp(4.5rem,11vw,8.5rem);aspect-ratio:1;color:var(--text);overflow:visible;flex:none}
+.kopf{display:flex;justify-content:space-between;align-items:center;gap:var(--space-5)}
+.kopf > :first-child{min-width:0}
+.kopf:has(> .section-head){margin-bottom:var(--space-7)}
+.kopf .section-head{margin-bottom:0}
+
+/* Hero: ein Satz, ein Bild */
+.hero{--fs:min(clamp(3.4rem,10vw,10rem),17svh);position:relative;overflow:hidden;padding-block:var(--space-5) var(--space-7);min-height:calc(100svh - 176px - 28px);display:flex;align-items:center}
+.hero .container{position:relative;z-index:2}
+.hero h1{font-size:var(--fs);line-height:1.04;margin:var(--space-3) 0 var(--space-5)}
+.hero .word{color:var(--emph,var(--accent))}
+.hero .lead{font-size:1.25rem;color:var(--text-muted);max-width:32rem}
+/* Rechts auf dem Desktop: was ich so baue, gezeichnet wie die Schrift Kante (dicke Striche, gekappte Ecken) */
+.hero__bild{display:none}
+@media (min-width:900px){
+  .hero{--rand:max(0px,(100vw - 72rem) / 2);--bild:min(39vw,64svh,42rem)}
+  /* so weit rechts wie der Seiteninhalt, aber nie unter das Wort („baue“ endet nach 3,75 em) */
+  .hero__bild{display:block;position:absolute;z-index:1;top:50%;left:max(var(--rand) + var(--gutter) + 3.75 * var(--fs) + 2rem,100vw - max(var(--gutter),var(--rand) - 4rem) - var(--bild));translate:0 -50%;width:var(--bild);aspect-ratio:1;color:var(--text)}
+  .hero__bild svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .hero__bild .weg path{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:opacity .8s}
+  .hero__bild .weg__punkt{fill:var(--accent);opacity:0}
+}
+@media (max-width:640px){
+  .hero{min-height:auto;padding-top:var(--space-8)}
+}
+
+@media (min-width:641px) and (max-height:740px){   /* niedrige Fenster: Platz zum Menü lassen */
+  .hero{--fs:min(clamp(3.4rem,10vw,10rem),15svh);padding-block:0 var(--space-6)}
+  .hero h1{margin:var(--space-2) 0 var(--space-3)}
+}
+
+/* Explosionsansicht (explosion.js): Bühne klebt fest, solange man durch die Höhe scrollt */
+#projekte{overflow-x:clip}
+.explo{position:relative;z-index:3;height:420vh;scroll-margin-top:0;margin-bottom:var(--space-8)}
+.explo[hidden]{display:none}
+.explo__buehne{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:104px 0 var(--space-6)}
+.explo__kopf{display:grid;grid-template-columns:1fr auto;gap:var(--space-2) var(--space-6);align-items:end}
+.explo__kopf h3{font-size:var(--fs-h1);margin:0;line-height:1}
+.explo__kopf p{margin:0;color:var(--text-muted);max-width:34rem}
+.explo__zahl{transform-origin:100% 50%;font:500 var(--fs-small)/1 var(--font-mono);color:var(--emph);font-variant-numeric:tabular-nums;white-space:nowrap}
+.explo__modell{position:relative;flex:1;min-height:0}
+.explo__modell canvas{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+.explo__zahl.fertig{animation:fertig .7s var(--ease-splash)}
+@keyframes fertig{0%{transform:scale(.6)}35%{transform:scale(1.6) rotate(-3deg)}100%{transform:none}}
+.explo__foto{display:none;width:100%;height:100%;object-fit:cover;border-radius:var(--radius-l)}
+.explo__labels{position:absolute;inset:0;pointer-events:none}
+.explo__label{position:absolute;left:0;top:0;white-space:nowrap;font:600 .9rem/1 var(--font-body);color:var(--text)}
+.explo__label b{position:absolute;font-weight:600}
+.explo__label::before{content:"";position:absolute;background:var(--emph)}
+.explo__label::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--emph);left:-4px;top:-4px}
+.explo__label--oben::before{width:2px;height:var(--lang);left:-1px;bottom:0}
+.explo__label--oben b{bottom:calc(var(--lang) + 6px);translate:-50% 0}
+.explo__label--unten::before{width:2px;height:var(--lang);left:-1px;top:0}
+.explo__label--unten b{top:calc(var(--lang) + 6px);translate:-50% 0}
+.explo__label--rechts::before{height:2px;width:var(--lang);top:-1px;left:0}
+.explo__label--rechts b{left:calc(var(--lang) + 6px);translate:0 -50%}
+.explo__label--links::before{height:2px;width:var(--lang);top:-1px;right:0}
+.explo__label--links b{right:calc(var(--lang) + 6px);translate:0 -50%}
+.explo--bild{height:auto!important}
+.explo--bild .explo__buehne{position:static;height:auto;padding-top:0}
+.explo--bild canvas,.explo--bild .explo__labels,.explo--bild .explo__zahl{display:none}
+.explo--bild .explo__foto{display:block}
+@media (max-width:640px){
+  .explo__buehne{padding:var(--space-6) 0 var(--space-4)}
+  .explo__kopf{grid-template-columns:1fr}
+  .explo__label{font-size:.8rem}
+  .explo__zahl{transform-origin:0 50%;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){.explo{height:auto!important}.explo__buehne{position:relative}}
+
+/* Projekte */
+.kopf--thema{margin-bottom:var(--space-6)}
+.kopf--thema .zeichen{width:clamp(4.5rem,8vw,6rem)}
+.filters{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.filters button{font:500 var(--fs-small)/1 var(--font-body);padding:.7em 1.2em;border-radius:var(--radius-pill);border:2px solid var(--line);background:var(--surface);color:var(--text-muted);cursor:pointer;transition:all var(--dur-base) var(--ease-spring)}
+.filters button:hover{border-color:var(--accent);color:var(--text)}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.projects{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fill,minmax(min(100%,max(20rem,34%)),1fr))}
+.projects .card{display:flex;flex-direction:column;gap:var(--space-3);text-decoration:none;color:inherit;padding:var(--space-4)}
+.projects .card:hover{color:var(--on-accent)}
+.projects .card[hidden]{display:none}
+/* Höchstens zwei Spalten. Auf Handy und Tablet stehen die Karten nach Thema zusammen, am Desktop bleiben sie gemischt */
+@media (max-width:1087px){
+  .projects .card[data-cat="web"]{order:1}
+}
+#projektliste{scroll-margin-top:110px}
+.fanhinweis{margin:var(--space-5) 0 0;color:var(--text-muted);font-size:var(--fs-small)}
+#projektliste:has([data-filter="web"][aria-pressed="true"]) .fanhinweis{display:none}   /* nur, wenn die beiden zu sehen sind */
+img.card__img{width:100%;object-fit:cover}
+.card__img{aspect-ratio:16/10;border-radius:var(--radius-m);display:grid;place-items:center;font:500 .8rem var(--font-mono);color:#fff;transition:border-radius var(--dur-slow) var(--ease-spring)}
+.card__img--modell{position:relative;overflow:hidden;background:var(--surface-alt)}
+.card__img--modell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card__img--modell.hat-modell{overflow:visible}
+.card__img--modell canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.card__img--modell.hat-modell img{opacity:0}   /* das 3D-Modell liegt darüber, siehe explosion.js */
+.card:hover .card__img{border-radius:var(--blob-1)}
+.card__body{padding:var(--space-2) var(--space-3) var(--space-3)}
+.card__body h3{margin:var(--space-2) 0}
+.card__body p{margin:0}
+.card__meta{color:var(--text-muted);font-size:var(--fs-small);margin-top:var(--space-4)!important}
+.card__img--zeichen{background:var(--surface-alt)}   /* noch kein Foto: Zeichen des Themas */
+.card__img--zeichen .zeichen{width:38%}
+/* Schrift Kante: von links nach rechts vom Gerüst zum fertigen Buchstaben, beim Hover wird das ganze Wort fertig.
+   Pfade mit kante.js berechnet */
+.schriftbild{width:100%}
+.sb-hilfe,.sb-linie,.sb-strich{fill:none;stroke:var(--emph)}
+.sb-hilfe{stroke-width:2.5;stroke-dasharray:9 7;opacity:.6}
+.sb-linie{stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.sb-strich{stroke:var(--accent);stroke-linecap:square}
+.sb-punkt{fill:var(--spark)}
+.sb-voll,.sb-fertig{fill:var(--accent)}
+.sb-fertig path{opacity:0;transition:opacity var(--dur-base)}
+.card:hover .sb-fertig path{opacity:1}
+.card:hover .sb-fertig path:nth-child(2){transition-delay:.09s}
+.card:hover .sb-fertig path:nth-child(3){transition-delay:.18s}
+.card:hover .sb-fertig path:nth-child(4){transition-delay:.27s}
+/* Tropfen-Navbar: gezeichnete Leiste mit offenem Untermenü, beim Hover zieht der Tropfen sich etwas länger */
+.navbild{width:100%;fill:var(--accent)}
+.navbild text{fill:var(--on-accent);text-anchor:middle;font:400 23px var(--font-body)}
+.navbild-leiste text{font:700 27px var(--font-display)}
+.navbild-tropfen{transform-origin:250px 110px;transition:transform var(--dur-slow) var(--ease-spring)}
+.card:hover .navbild-tropfen{transform:scaleY(1.09)}
+.card:hover .card__img:has(.navbild,.schriftbild){border-radius:var(--radius-m)}   /* als Klecks liefen die breiten Zeichnungen in die grüne Karte */
+.fade-in{animation:fade-in .5s var(--ease-splash)}
+@keyframes fade-in{from{opacity:0;transform:translateY(12px) scale(.98)}}
+
+/* Über mich */
+.about{background:var(--surface-alt)}
+.about-grid{display:grid;gap:var(--space-8);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+@media (max-width:820px){.about-grid{grid-template-columns:1fr;gap:var(--space-6)}}
+.portrait{position:relative;max-width:26rem}
+.portrait .photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink-900)}
+.portrait .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform 1.2s var(--ease-ooze)}
+.portrait:hover .photo img{transform:scale(1.04)}
+.portrait .splat{position:absolute;width:5rem;aspect-ratio:1;background:var(--spark);right:-1rem;bottom:2rem;animation-duration:8s}
+.about .tag{background:var(--surface)}
+/* Stationen als 3D-Druck: eine Schicht pro Monat, oben wird gerade weitergedruckt. Gezeichnet im Script unten */
+.druck{position:relative;margin:var(--space-6) 0 var(--space-5)}
+.druck svg{display:block;width:170px;overflow:visible}
+.druck path{fill:none;stroke-linecap:round}
+.druck .frueher{stroke:var(--emph);stroke-width:4.4}
+.druck .jetzt{stroke:var(--accent);stroke-width:4.4}
+.druck .bett{stroke:var(--text);stroke-width:4}
+.druck .duese{fill:var(--text)}
+.druck .linie{stroke:var(--text-muted);stroke-width:1.5}
+.druck ul{margin:0;padding:0;list-style:none}
+.druck li{position:absolute;left:182px;right:0;translate:0 -.5rem;display:grid;gap:var(--space-1)}
+.druck b{font-weight:600;line-height:1.25}
+.druck b + span,.druck small{font-size:var(--fs-small);line-height:1.4;color:var(--text-muted)}
+.druck small{display:block;margin-top:var(--space-3)}
+@media (max-width:480px){.druck svg{width:136px;overflow:hidden}.druck li{left:146px}.druck small{max-width:8rem}}
+.skills{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-5)}
+
+footer{background:var(--accent);color:var(--on-accent);border-top:1px solid color-mix(in srgb,var(--on-accent) 20%,transparent)}
+footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3);padding-block:var(--space-5);font-size:var(--fs-small);opacity:.8}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo-filter"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
+
+<!-- Die fünf Zeichen: einmal hier gezeichnet, überall mit <use href="#z-…"> eingesetzt -->
+<svg id="zeichen" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Klemmsteine -->
+  <symbol id="z-steine" viewBox="0 0 400 400" overflow="visible">
+    <path class="z-f" d="M40 282H360V360H40ZM64 262H112V276H64ZM288 262H336V276H288Z"/>
+    <path class="z-fk" d="M120 198H280V276H120ZM144 178H192V192H144ZM208 178H256V192H208Z"/>
+    <g transform="translate(206 104) rotate(-13)"><path class="z-fb" d="M-120 -39H120V39H-120ZM-96 -59H-48V-45H-96ZM-24 -59H24V-45H-24ZM48 -59H96V-45H48Z"/></g>
+  </symbol>
+  <!-- 3D-Drucker mit Vase -->
+  <symbol id="z-drucker" viewBox="0 0 400 400" overflow="visible">
+    <path class="z-s" d="M62 340V96L86 72H314L338 96V340M30 347H370M62 150H338"/>
+    <path class="z-s z-b" style="stroke-width:6" d="M200 66V130"/><circle class="z-s z-b" style="stroke-width:13" cx="200" cy="34" r="27"/>
+    <path class="z-f" d="M162 122H238V172L214 186V200H186V186L162 172Z"/>
+    <g class="z-s z-k" style="stroke-width:10"><path d="M154 325H246"/><path d="M144 311H256"/><path d="M138 297H262"/><path d="M136 283H264"/><path d="M140 269H260"/><path d="M148 255H252"/><path d="M158 241H242"/><path d="M164 227H236"/><path d="M170 213H230"/></g>
+  </symbol>
+  <!-- Blatt mit Würfel und Stift -->
+  <symbol id="z-skizze" viewBox="0 0 400 400" overflow="visible">
+    <path class="z-s" d="M56 40H250L310 100V360H56Z"/>
+    <path class="z-s z-k" style="stroke-width:10" d="M172 138L240 176V254L172 292L104 254V176ZM104 176L172 214L240 176M172 214V292"/>
+    <g transform="translate(246 262) rotate(42)"><path class="z-f" d="M0 0L-20 -44H20Z"/><path class="z-fb" d="M-20 -50H20V-196H-20Z"/><path class="z-fk" d="M-20 -203H20V-224L12 -232H-12L-20 -224Z"/></g>
+  </symbol>
+  <!-- Editorfenster -->
+  <symbol id="z-code" viewBox="0 0 400 400" overflow="visible">
+    <path class="z-s" d="M54 60H346L370 84V316L346 340H54L30 316V84ZM30 122H370"/>
+    <circle class="z-fk" cx="66" cy="91" r="9"/><circle class="z-fb" cx="96" cy="91" r="9"/><circle class="z-f" cx="126" cy="91" r="9"/>
+    <path class="z-s z-k" style="stroke-width:20" d="M146 172L92 228L146 284M254 172L308 228L254 284"/><path class="z-s z-b" style="stroke-width:20" d="M222 164L178 292"/>
+  </symbol>
+  <!-- Das a der Schrift Kante mit Ankerpunkten -->
+  <symbol id="z-schrift" viewBox="0 0 400 400" overflow="visible">
+    <path class="z-s z-k" style="stroke-width:5" stroke-dasharray="14 10" d="M36 55H364M36 345H364"/>
+    <path class="z-s" style="stroke-width:13" d="M141 55L283 55L307 80L307 321L283 345L117 345L93 321L93 188L117 164L244 164L244 118L141 118ZM156 227L244 227L244 282L156 282Z"/><path class="z-fb" d="M133 47h16v16h-16ZM275 47h16v16h-16ZM299 72h16v16h-16ZM299 313h16v16h-16ZM275 337h16v16h-16ZM109 337h16v16h-16ZM85 313h16v16h-16ZM85 180h16v16h-16ZM109 156h16v16h-16ZM236 156h16v16h-16ZM236 110h16v16h-16ZM133 110h16v16h-16ZM148 219h16v16h-16ZM236 219h16v16h-16ZM236 274h16v16h-16ZM148 274h16v16h-16Z"/>
+  </symbol>
+</svg>
+
+<a class="logo" href="#start" aria-label="Felix, zur Startseite">Felix<i aria-hidden="true"></i></a>
+<button class="theme-btn" id="theme-btn" aria-label="Farbschema wechseln">◐</button>
+
+<!-- Navbar Handy -->
+<button class="mnav-btn" id="mnav-btn" aria-label="Menü" aria-expanded="false" aria-controls="mnav"><span></span></button>
+<div class="mnav" id="mnav">
+  <div class="mnav-veil" id="mnav-veil"></div>
+  <svg class="mnav-blob" aria-hidden="true">
+    <path id="mnav-path"/><ellipse id="mnav-glob" rx="0" ry="0"/><g id="mnav-drops"></g>
+    <g id="mnav-sats"></g>
+  </svg>
+  <div class="mnav-inner">
+    <nav aria-label="Hauptnavigation" id="mnav-list"></nav>
+    <div class="mnav-extra"><button type="button" id="mnav-theme">◐ Hell / Dunkel</button></div>
+  </div>
+</div>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero" id="start">
+    <div class="container">
+      <p class="label">Hi, ich bin Felix</p>
+      <h1>Ich <span class="word">baue</span><br>Dinge.</h1>
+      <p class="lead">Medieninformatik an der Uni Ulm, 3D-Drucker im Zimmer, Skizzenbuch in der Tasche.</p>
+    </div>
+    <div class="hero__bild" aria-hidden="true">
+      <!-- fünf gleich große Zeichen, jedes gleich wichtig. Das Script darunter würfelt ihre Plätze aus -->
+      <svg viewBox="0 0 600 600">
+        <!-- Arbeitsweg: springt zufällig von Zeichen zu Zeichen, siehe Script "Arbeitsweg" -->
+        <g class="weg" id="hero-weg"></g><circle class="weg__punkt" id="hero-punkt" r="9"/>
+        <use class="ding" href="#z-steine" width="400" height="400" transform="translate(96 190) scale(.35) translate(-200 -200)"/>
+        <use class="ding" href="#z-drucker" width="400" height="400" transform="translate(300 80) scale(.35) translate(-200 -200)"/>
+        <use class="ding" href="#z-skizze" width="400" height="400" transform="translate(505 170) scale(.35) translate(-200 -200)"/>
+        <use class="ding" href="#z-code" width="400" height="400" transform="translate(190 470) scale(.35) translate(-200 -200)"/>
+        <use class="ding" href="#z-schrift" width="400" height="400" transform="translate(450 440) scale(.35) translate(-200 -200)"/>
+      </svg>
+    </div>
+    <script>
+    // Zeichen bei jedem Aufruf neu verstreuen (600 × 600 wie im SVG). Steht direkt hier, damit nichts sichtbar umspringt
+    function verstreue() {
+      const weit = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), w = () => Math.round(62 + Math.random() * 476);
+      for (let versuch = 0; versuch < 20000; versuch++) {
+        const o = [0, 1, 2, 3, 4].map(() => [w(), w()]);
+        if (o.some((p, i) => o.some((q, j) => j < i && weit(p, q) < 185))) continue;                 // genug Luft
+        const spanne = k => Math.max(...o.map(p => p[k])) - Math.min(...o.map(p => p[k]));
+        const m = [0, 1].map(k => o.reduce((z, p) => z + p[k], 0) / 5), ab = o.map(p => weit(p, m));
+        if (spanne(0) < 390 || spanne(1) < 390 || weit(m, [300, 300]) > 55) continue;                  // Fläche gleichmäßig nutzen
+        if (Math.max(...ab) - Math.min(...ab) < 130) continue;                                         // kein Kreis
+        const mittendrin = o.some((p, i) => {                                                          // keins rundum von den anderen umgeben
+          const g = o.filter((_, j) => j !== i).map(q => Math.atan2(q[1] - p[1], q[0] - p[0])).sort((x, y) => x - y);
+          return Math.max(...g.map((x, n) => (n ? x - g[n - 1] : x - g[3] + 2 * Math.PI))) < 2.3;
+        });
+        if (!mittendrin) return o;
+      }
+    }
+    (() => {
+      const o = verstreue();
+      if (o) document.querySelectorAll('.hero__bild .ding').forEach((d, i) => d.setAttribute('transform', `translate(${o[i].join(' ')}) scale(.35) translate(-200 -200)`));
+    })();
+    </script>
+  </section>
+
+  <!-- Navbar Desktop -->
+  <div class="nav-dock">
+    <nav class="nav-stage" aria-label="Hauptnavigation">
+      <div class="nav-goo" id="nav-goo" aria-hidden="true">
+        <svg class="nav-bar" width="520" height="100"><path id="nav-bar-path"/></svg>
+        <svg class="nav-panel" id="nav-panel" width="260" height="300"><path id="nav-panel-path"/></svg>
+      </div>
+      <div class="nav-items" id="nav-items"></div>
+      <div class="nav-sub" id="nav-sub"></div>
+    </nav>
+  </div>
+
+  <!-- Projekte -->
+  <section id="projekte" aria-label="Projekte">
+    <!-- Lichtschwert: setzt sich beim Scrollen zusammen -->
+    <div class="explo" id="lichtschwert" data-modell="modelle/lichtschwert" data-karte="#karte-lichtschwert">
+      <div class="explo__buehne">
+        <div class="container explo__kopf" style="width:100%">
+          <h3>Anakin-Lichtschwert</h3>
+          <span class="explo__zahl" aria-hidden="true"></span>
+          <p>21 Einzelteile aus dem 3D-Drucker, gedruckt in PLA und mit Sekundenkleber verbunden.</p>
+        </div>
+        <div class="explo__modell">
+          <canvas role="img" aria-label="3D-Modell des Lichtschwerts. Beim Scrollen fügen sich Emitter, Anschalter, Verbinder, Ringe, Mittelteil, Schiene, Goldplatte, Griff und acht Griffstäbe zusammen."></canvas>
+          <div class="explo__labels" lang="en" aria-hidden="true"></div>
+          <img class="explo__foto" src="images/lichtschwert.jpg" alt="Gedrucktes Anakin-Lichtschwert auf seinem Ständer" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="container" id="projektliste">
+      <div class="kopf kopf--thema">
+      <div class="filters" role="group" aria-label="Projekte filtern">
+        <button aria-pressed="true" data-filter="alle">Alle</button>
+        <button aria-pressed="false" data-filter="3d">3D-Druck</button>
+        <button aria-pressed="false" data-filter="web">Webdesign</button>
+      </div>
+      <svg class="zeichen" viewBox="0 0 400 400" aria-hidden="true" id="thema-zeichen"><use href="#z-steine"/></svg>
+      </div>
+      <div class="projects" id="projects">
+        <a class="card" href="https://makerworld.com/en/models/1974098" data-cat="3d">
+          <div class="card__img card__img--modell" id="karte-lichtschwert"><img src="images/lichtschwert.jpg" alt="Anakin-Lichtschwert" loading="lazy"></div>
+          <div class="card__body"><span class="label">3D-Druck</span><h3>Anakin-Lichtschwert</h3><p>Requisite aus 21 Einzelteilen, dazu ein passender Ständer.</p><p class="card__meta">PLA · Auf MakerWorld ansehen</p></div>
+        </a>
+        <a class="card" href="tropfen.html" data-cat="web">
+          <div class="card__img card__img--zeichen"><svg class="navbild" viewBox="0 0 640 400" aria-hidden="true">
+            <path d="M40 88L42 75.8L44 71L46 67.5L48 64.7L50 62.3L52 60.3L54 58.5L56 57L58 55.7L60 54.5L62 53.5L64 52.7L66 51.9L68 51.3L70 50.9L72 50.5L74 50.2L76 50.1L78 50L86 50L94 50L102 50.1L110 50.1L118 50.2L126 50.3L134 50.4L142 50.6L150 50.8L158 51.1L166 51.6L174 52.1L182 52.7L190 53.3L198 54L206 54.7L214 55.2L222 55L230 53.9L238 51.9L246 50.2L254 50.2L262 51.9L270 53.9L278 55L286 55.2L294 54.7L302 54L310 53.3L318 52.7L326 52.1L334 51.6L342 51.1L350 50.8L358 50.6L366 50.4L374 50.3L382 50.2L390 50.1L398 50.1L406 50L414 50L422 50L430 50L438 50L446 50L454 50L462 50L470 50L478 50L486 50L494 50L502 50L510 50L518 50L526 50L534 50L542 50L550 50L558 50L562 50L564 50.1L566 50.2L568 50.5L570 50.9L572 51.3L574 51.9L576 52.7L578 53.5L580 54.5L582 55.7L584 57L586 58.5L588 60.3L590 62.3L592 64.7L594 67.5L596 71L598 75.8L600 88L600 88L598 100.2L596 105L594 108.5L592 111.3L590 113.7L588 115.7L586 117.5L584 119L582 120.3L580 121.5L578 122.5L576 123.3L574 124.1L572 124.7L570 125.1L568 125.5L566 125.8L564 125.9L562 126L558 126L550 126L542 126L534 126L526 126L518 126L510 126L502 126L494 126L486 126L478 126L470 126L462 126L454 126L446 126L438 126L430 126L422 126L414 125.9L406 125.9L398 125.8L390 125.7L382 125.5L374 125.3L366 124.9L358 124.4L350 123.7L342 122.7L334 121.5L326 120.1L318 118.4L310 116.5L302 114.4L294 112.5L286 111.2L278 111.6L270 114.9L262 120.6L254 125.3L246 125.3L238 120.6L230 114.9L222 111.6L214 111.2L206 112.5L198 114.4L190 116.5L182 118.4L174 120.1L166 121.5L158 122.7L150 123.7L142 124.4L134 124.9L126 125.3L118 125.5L110 125.7L102 125.8L94 125.9L86 125.9L78 126L76 125.9L74 125.8L72 125.5L70 125.1L68 124.6L66 124L64 123.3L62 122.5L60 121.5L58 120.3L56 119L54 117.5L52 115.7L50 113.7L48 111.3L46 108.5L44 105L42 100.2L40 88Z"/>
+            <g class="navbild-tropfen"><path d="M204 108C228 122 233 134 233 150S222 178 188 190H312C278 178 267 166 267 150S272 122 296 108Z"/><path d="M389.6 237.9Q388.9 242 387.9 245.9Q386.9 249.9 385.7 253Q384.5 256.1 383.2 259Q381.8 261.8 380.2 264.5Q378.7 267.2 376.9 269.8Q375 272.4 372.9 275Q370.7 277.5 368 279.9Q365.4 282.3 362.3 284.5Q359.2 286.7 355.5 288.7Q351.9 290.6 347.7 292.3Q343.6 293.9 339 295.3Q334.5 296.6 329.6 297.7Q324.7 298.8 319.5 299.9Q314.3 301 308.8 304.1Q303.4 307.2 297.7 313.5Q291.9 319.8 285.8 318.7Q279.7 317.7 273.1 313.4Q266.4 309.2 258.2 315.5Q250 321.9 241.7 322.1Q233.3 322.2 226.4 317.2Q219.4 312.1 212.9 316.6Q206.5 321 200.4 327Q194.3 332.9 188.8 326Q183.2 319 178.1 312.1Q173.1 305.1 168.6 301.9Q164.2 298.8 160.3 296.4Q156.4 293.9 153 291.5Q149.7 289 146.8 286.6Q143.8 284.2 141.2 281.9Q138.5 279.5 136 277.3Q133.5 275.1 131 272.9Q128.6 270.8 126.2 268.5Q123.8 266.3 121.5 263.9Q119.1 261.6 117 258.9Q114.9 256.2 113.2 253.1Q111.4 250 110.2 246Q108.9 242 108.4 237.8Q107.8 233.7 108.1 230.2Q108.3 226.6 109.3 223.4Q110.4 220.1 112.2 217.1Q114 214.1 116.4 211.4Q118.9 208.7 121.9 206.3Q124.9 204 128.3 201.9Q131.8 199.7 135.5 197.8Q139.2 195.9 143.2 194.2Q147.2 192.5 151.4 190.9Q155.7 189.2 160.2 187.7Q164.7 186.2 169.5 184.8Q174.3 183.5 179.5 182.3Q184.6 181.2 190.2 180.3Q195.7 179.4 201.6 178.9Q207.5 178.4 213.8 178.3Q220.1 178.2 226.9 178.5Q233.7 178.8 241.8 179.4Q250 180 258 180.8Q266.1 181.6 272.5 182.5Q279 183.4 284.8 184.2Q290.7 185.1 296.2 185.8Q301.7 186.5 307.1 187Q312.4 187.6 317.6 188Q322.8 188.4 328 188.8Q333.2 189.2 338.3 189.7Q343.5 190.3 348.4 191.1Q353.4 191.9 358.1 193.1Q362.7 194.3 366.9 196Q371.1 197.7 374.7 199.9Q378.2 202.2 381 204.8Q383.8 207.5 385.7 210.5Q387.7 213.5 388.8 216.8Q389.9 220 390.3 223.4Q390.7 226.8 390.5 230.3Q390.2 233.9 389.6 237.9Z"/><text x="250" y="236">Schrift</text><text x="250" y="276">Tropfen-Navbar</text></g>
+            <circle cx="432" cy="216" r="13"/><circle cx="474" cy="286" r="19"/><circle cx="86" cy="196" r="10"/>
+            <g class="navbild-leiste"><text x="110" y="97">Projekte</text><text x="250" y="97" text-decoration="underline">Doku</text><text x="390" y="97">Über mich</text><text x="530" y="97">Kontakt</text></g>
+          </svg></div>
+          <div class="card__body"><span class="label">Webdesign</span><h3>Tropfen-Navbar</h3><p>Navigation mit Gooey-Effekt, Federphysik und Farbspritzern.</p><p class="card__meta">HTML · CSS · JS</p></div>
+        </a>
+        <a class="card" href="https://makerworld.com/en/models/2127998" data-cat="3d">
+          <div class="card__img card__img--modell" data-modell="modelle/padme-blaster"><img src="images/padme-blaster.jpg" alt="Padmé-Blaster auf seinem Ständer" loading="lazy"></div>
+          <div class="card__body"><span class="label">3D-Druck</span><h3>Padmé-Blaster</h3><p>Requisite aus 6 Einzelteilen, dazu ein passender Ständer.</p><p class="card__meta">PLA · Auf MakerWorld ansehen</p></div>
+        </a>
+        <a class="card" href="schrift.html" data-cat="web">
+          <div class="card__img card__img--zeichen"><svg class="schriftbild" viewBox="0 0 640 400" aria-hidden="true">
+            <path class="sb-hilfe" d="M24 106.1H616M24 293.9H616"/>
+            <path class="sb-strich" style="stroke-width:10.8" d="M210 161.1L279.1 161.1L279.1 277.7L201.4 277.7L201.4 217.1L279.1 217.1"/><path class="sb-strich" style="stroke-width:21.6" d="M320.1 277.7L320.1 161.1L397.8 161.1L397.8 277.7"/><path class="sb-voll" d="M455.1 106.1L455.1 261.5L471.2 261.5L471.2 293.9L422.7 293.9L422.7 106.1ZM430.2 144.9L471.2 144.9L471.2 177.3L430.2 177.3Z"/>
+            <path class="sb-linie" d="M66.2 277.7L66.2 122.3M152.6 122.3L94.3 193.8L152.6 277.7M66.2 193.8L94.3 193.8M210 161.1L279.1 161.1L279.1 277.7L201.4 277.7L201.4 217.1L279.1 217.1M320.1 277.7L320.1 161.1L397.8 161.1L397.8 277.7M438.9 122.3L438.9 277.7L471.2 277.7M430.2 161.1L471.2 161.1"/>
+            <path class="sb-punkt" d="M61.7 273.2h9v9h-9ZM61.7 117.8h9v9h-9ZM148.1 117.8h9v9h-9ZM89.8 189.3h9v9h-9ZM148.1 273.2h9v9h-9ZM61.7 189.3h9v9h-9ZM205.5 156.6h9v9h-9ZM274.6 156.6h9v9h-9ZM274.6 273.2h9v9h-9ZM196.9 273.2h9v9h-9ZM196.9 212.6h9v9h-9ZM274.6 212.6h9v9h-9ZM315.6 273.2h9v9h-9ZM315.6 156.6h9v9h-9ZM393.3 156.6h9v9h-9ZM393.3 273.2h9v9h-9Z"/>
+            <path class="sb-voll" d="M496.1 205.6L557.6 205.6L557.6 177.3L512.3 177.3L512.3 261.5L573.8 261.5L573.8 293.9L492.4 293.9L479.9 281.4L479.9 157.5L492.4 144.9L577.5 144.9L590 157.5L590 225.4L577.5 238L496.1 238Z"/>
+            <g class="sb-fertig"><path d="M50 293.9L50 106.1L82.4 106.1L82.4 293.9ZM186.7 106.1L114.5 194.6L183.5 293.9L144.1 293.9L81.1 203.3L81.9 183.3L144.9 106.1ZM66.2 177.6L94.3 177.6L94.3 210L66.2 210Z"/><path d="M210 144.9L282.8 144.9L295.3 157.5L295.3 281.4L282.8 293.9L197.7 293.9L185.2 281.4L185.2 213.4L197.7 200.9L279.1 200.9L279.1 233.3L217.5 233.3L217.5 261.5L262.9 261.5L262.9 177.3L210 177.3Z"/><path d="M303.9 293.9L303.9 157.5L316.4 144.9L401.5 144.9L414 157.5L414 293.9L381.6 293.9L381.6 177.3L336.3 177.3L336.3 293.9Z"/><path d="M455.1 106.1L455.1 261.5L471.2 261.5L471.2 293.9L435.2 293.9L422.7 281.4L422.7 106.1ZM430.2 144.9L471.2 144.9L471.2 177.3L430.2 177.3Z"/></g>
+          </svg></div>
+          <div class="card__body"><span class="label">Webdesign</span><h3>Eigener Font</h3><p>Kante, die Schrift dieser Website. Gebaut aus Punkten und Linien.</p><p class="card__meta">Python · JS</p></div>
+        </a>
+      </div>
+      <p class="fanhinweis">Lichtschwert und Blaster sind Fanprojekte, ohne Verbindung zu Disney oder Lucasfilm.</p>
+    </div>
+  </section>
+
+  <!-- Über mich -->
+  <section class="about" id="ueber">
+    <div class="container about-grid">
+      <div class="portrait">
+        <div class="photo blob">
+          <img src="images/felix-portrait.jpg" alt="Porträt von Felix" width="880" height="1100" loading="lazy" decoding="async">
+        </div>
+        <div class="splat blob" aria-hidden="true"></div>
+      </div>
+      <div>
+        <div class="kopf">
+          <div>
+            <span class="label">Über mich</span>
+            <h2 style="margin-top:var(--space-3)">Zwischen Druckbett und Browser</h2>
+          </div>
+          <svg class="zeichen" viewBox="0 0 400 400" aria-hidden="true"><use href="#z-drucker"/></svg>
+        </div>
+        <p>Ich bin Felix und studiere gerade Medieninformatik an der Uni Ulm. Daneben baue ich Dinge: Die einen kommen aus dem 3D-Drucker, die anderen sind Websites und Programme.</p>
+        <p>Wenn ich wissen will, wie etwas funktioniert, baue ich es selbst. So sind auch <a class="link" href="schrift.html">die Schrift</a> und <a class="link" href="tropfen.html">das Menü</a> dieser Website entstanden.</p>
+        <div class="druck" id="druck">
+          <svg aria-hidden="true"></svg>
+          <ul aria-label="Wo ich arbeite">
+            <li data-seit="2026-10"><span class="label">Seit Okt 2026</span><b>Mercedes-Benz</b><span>Werkstudent, Research &amp; Development in Sindelfingen</span></li>
+            <li data-seit="2024-08" data-bis="2026-07"><span class="label">Aug 2024 bis Jul 2026</span><b>Mercedes-Benz Tech Innovation</b><span>Werkstudent, Ulm</span></li>
+          </ul>
+          <small>Eine Schicht pro Monat</small>
+        </div>
+        <div class="skills" id="skills">
+          <span class="tag">3D-Druck</span><span class="tag">Fusion 360</span><span class="tag">Bambu Studio</span><span class="tag">HTML und CSS</span><span class="tag">JavaScript</span><span class="tag">Interaction Design</span><span class="tag">Rust</span><span class="tag">Kotlin</span><span class="tag">KI-gestützte Entwicklung</span><span class="tag">ArtCraft</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container"><span>© 2026 Felix</span><span><a class="link link--auf-akzent" href="https://github.com/riek-felix" target="_blank" rel="me noopener">GitHub</a> · <a class="link link--auf-akzent" href="https://www.instagram.com/riek_felix/" target="_blank" rel="me noopener">Instagram</a> · <a class="link link--auf-akzent" href="https://makerworld.com/de/@r_fee" target="_blank" rel="me noopener">MakerWorld</a></span><span><a class="link link--auf-akzent" href="#start">Nach oben</a> · <a class="link link--auf-akzent" href="datenschutz.html">Datenschutz</a></span></div>
+</footer>
+
+<script src="js/menue.js?v=10"></script>
+<script>
+/* Stationen als 3D-Druck: Schichten = Monate, wächst von selbst jeden Monat um eine */
+(() => {
+  const el = document.getElementById('druck'), svg = el.querySelector('svg'), jetzt = new Date(), SCHICHT = 6, KOPF = 40, M = 62;
+  const monat = t => { const [j, m] = t.split('-').map(Number); return j * 12 + m - 1; }, heute = jetzt.getFullYear() * 12 + jetzt.getMonth();
+  const teile = [...el.querySelectorAll('li')].map(li => ({ li, n: Math.max(1, (li.dataset.bis ? monat(li.dataset.bis) : heute) - monat(li.dataset.seit) + 1) }));
+  const alle = teile.reduce((s, t) => s + t.n, 0), breit = k => 32 + 13 * Math.sin((alle - k) / 27 * Math.PI * 1.75 + .1);   // Vasenform, von unten gezählt
+  let k = 0, out = `<path class="duese" d="M${M - 13} 4h26v14l-9 9v5h-8v-5l-9-9z"/>`;
+  teile.forEach(({ li, n }, i) => {
+    let d = '';
+    const start = k;
+    for (let j = 0; j < n; j++, k++) { const y = KOPF + k * SCHICHT, b = breit(k); d += `M${M - b} ${y}H${i || j ? M + b : M}`; }   // oberste Schicht ist erst halb fertig
+    const mitte = start + Math.floor((n - 1) * .7), y = KOPF + mitte * SCHICHT;
+    out += `<path class="${i ? 'frueher' : 'jetzt'}" d="${d}"/><path class="linie" d="M${M + breit(mitte) + 8} ${y}H164"/>`;
+    li.style.top = y + 'px';
+  });
+  const unten = KOPF + alle * SCHICHT;
+  svg.setAttribute('viewBox', `0 0 170 ${unten + 4}`); svg.style.height = unten + 4 + 'px'; svg.setAttribute('preserveAspectRatio', 'xMinYMin slice');
+  svg.innerHTML = out + `<path class="bett" d="M4 ${unten}H${M * 2 - 4}"/>`;
+})();
+</script>
+<script>
+/* ---------------- Projektfilter ---------------- */
+const filterBtns = [...document.querySelectorAll('.filters button')];
+function setFilter(f) {
+  const bild = document.getElementById('thema-zeichen');
+  const zeichen = { alle: 'steine', '3d': 'drucker', web: 'code' }[f];
+  bild.firstElementChild.setAttribute('href', '#z-' + zeichen);
+  bild.classList.remove('fade-in'); void bild.getBoundingClientRect(); bild.classList.add('fade-in');
+  filterBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === f));
+  document.querySelectorAll('#projects .card').forEach(c => {
+    const show = f === 'alle' || c.dataset.cat === f;
+    c.hidden = !show;
+    if (show) { c.classList.remove('fade-in'); void c.offsetWidth; c.classList.add('fade-in'); }
+  });
+}
+filterBtns.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter)));
+{ const thema = new URLSearchParams(location.search).get('thema'); if (filterBtns.some(b => b.dataset.filter === thema)) setFilter(thema); }   // Sprung aus dem Menü einer anderen Seite
+
+/* ---------------- Arbeitsweg: Linie wandert zufällig zwischen den fünf Zeichen im Startbereich ---------------- */
+(() => {
+  const TEMPO = 5, BLENDE = 380, PAUSE = 500, SPUR = [1, .5, .28, .14];   // läuft immer weiter; SPUR: Deckkraft der letzten Wege
+  const RAND = 74, FREI = 78;   // Abstand der Linie zum eigenen und zu fremden Zeichen
+  const orte = [...document.querySelectorAll('.hero__bild .ding')].map(d => d.getAttribute('transform').match(/[\d.]+/g).slice(0, 2).map(Number));
+  const weg = document.getElementById('hero-weg'), punkt = document.getElementById('hero-punkt');
+  let hier = Math.random() * orte.length | 0, davor = -1;
+  const klemme = x => Math.min(1, Math.max(0, x));
+  const weich = x => x * x * x * (x * (6 * x - 15) + 10);   // fährt ohne Ruck an und bremst ohne Ruck ab
+  // Weg von 0 bis 1 gezeichnet, an beiden Enden gekürzt, damit er die Zeichen nicht berührt
+  function zeige(p, t) {
+    const lang = p.getTotalLength(), bis = (lang - 2 * RAND) * t, q = p.getPointAtLength(RAND + bis);
+    p.style.strokeDasharray = `${bis} 9999`; p.style.strokeDashoffset = -RAND;
+    punkt.setAttribute('cx', q.x); punkt.setAttribute('cy', q.y); punkt.style.opacity = 1;
+  }
+
+  // Leichter Bogen von i nach j, der allen anderen Zeichen ausweicht. Gibt es keinen, sind die beiden nicht direkt verbunden
+  function bogen(i, j) {
+    const a = orte[i], b = orte[j], seite = Math.random() < .5 ? -1 : 1;
+    for (const k of [.12, -.12, .25, -.25, .4, -.4, .6, -.6].map(x => x * seite)) {
+      const c = [(a[0] + b[0]) / 2 + (b[1] - a[1]) * k, (a[1] + b[1]) / 2 + (a[0] - b[0]) * k];
+      const frei = [...Array(21)].every((_, n) => {
+        const t = n / 20, q = [0, 1].map(z => (1 - t) ** 2 * a[z] + 2 * t * (1 - t) * c[z] + t * t * b[z]);
+        return orte.every((o, m) => m === i || m === j || Math.hypot(o[0] - q[0], o[1] - q[1]) > FREI);
+      });
+      if (frei) return `M${a}Q${c.map(v => v.toFixed(1))} ${b}`;
+    }
+  }
+
+  function naechster() {
+    const wahl = orte.map((_, i) => i).filter(i => i !== hier && i !== davor && bogen(hier, i)), ziel = wahl.length ? wahl[Math.random() * wahl.length | 0] : davor;   // möglichst nicht gleich zurück
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', bogen(hier, ziel));
+    weg.append(p); zeige(p, 1); davor = hier; hier = ziel;
+    [...weg.children].reverse().forEach((q, i) => {
+      q.style.opacity = SPUR[i] ?? 0;
+      if (i >= SPUR.length) setTimeout(() => q.remove(), 900);   // erst ausblenden, dann weg
+    });
+    return p;
+  }
+  if (reduce) { SPUR.forEach(naechster); return; }
+
+  function schritt() {
+    if (document.hidden || scrollY > innerHeight * .6 || !weg.ownerSVGElement.getBoundingClientRect().width) { setTimeout(schritt, 500); return; }   // nur, wenn man es sieht
+    const p = naechster(), dauer = 700 + (p.getTotalLength() - 2 * RAND) * TEMPO;   // lange Wege dauern länger
+    let start = 0;
+    const bild = t => {
+      start ||= t;
+      const z = t - start, fahrt = klemme((z - BLENDE) / dauer);
+      // Der Punkt wächst am Start auf und schrumpft am Ziel weg. So springt er nie sichtbar von einer Seite des Zeichens zur anderen
+      const gross = weich(klemme(z / BLENDE)) * (1 - weich(klemme((z - BLENDE - dauer) / BLENDE)));
+      zeige(p, weich(fahrt));
+      punkt.setAttribute('r', 9 * gross);
+      p.style.visibility = fahrt > 0 ? '' : 'hidden';
+      if (z < 2 * BLENDE + dauer) requestAnimationFrame(bild);
+      else setTimeout(schritt, PAUSE);
+    };
+    punkt.setAttribute('r', 0); p.style.visibility = 'hidden';
+    requestAnimationFrame(bild);
+  }
+  setTimeout(schritt, 1200);
+})();
+
+</script>
+<script src="js/explosion.js?v=3"></script>
+</body>
+</html>

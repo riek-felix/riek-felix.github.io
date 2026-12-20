@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Schrift Kante · Felix</title>
+<meta name="description" content="Wie die Überschriftenschrift dieser Website entstanden ist: aus geraden Linien, einer festen Strichdicke und abgeschrägten Ecken.">
+<link rel="stylesheet" href="css/tokens.css?v=12">
+<link rel="stylesheet" href="css/menue.css?v=7">
+<link rel="stylesheet" href="css/doku.css?v=4">
+<style>
+/* Vergleichsschriften: nur die Buchstaben, die im Vergleich vorkommen */
+@font-face { font-family: "Anton"; src: url("fonts/Vergleich-Anton.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo Black"; src: url("fonts/Vergleich-ArchivoBlack.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Big Shoulders Display"; src: url("fonts/Vergleich-BigShouldersDisplay.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("fonts/Vergleich-ChakraPetch.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/Vergleich-Fraunces.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Silkscreen"; src: url("fonts/Vergleich-Silkscreen.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("fonts/Vergleich-SpaceMono.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tektur"; src: url("fonts/Vergleich-Tektur.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* Gezeichnete Buchstaben: Fläche, Gerüst, Punkte */
+.zeichnung .li{fill:none;stroke:var(--emph);stroke-width:10;stroke-linejoin:round;stroke-linecap:round}
+.zeichnung .pu{fill:var(--spark)}
+.zeichnung.blass .fl{opacity:.28}
+
+/* Start: das Wort mit seinem Gerüst darin */
+.start h1{position:relative;width:max-content;font-size:min(27vw,17rem,44svh);line-height:1.28;margin:0;margin-left:-.034em;color:var(--accent)}
+.start h1 svg{position:absolute;left:0;top:0;height:1.28em;overflow:visible}
+.start h1 .li{fill:none;stroke:var(--emph);stroke-width:20;stroke-linejoin:round;stroke-linecap:round}
+.start h1 .rand .li{stroke:var(--bg);stroke-width:34}   /* dunkler Rand, damit sich das Orange vom Grün abhebt */
+.start h1 .pu{fill:var(--spark);stroke:var(--bg);stroke-width:7}
+
+/* Schriftvergleich */
+.vergleich{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:0 var(--space-7);margin:0;padding:0;list-style:none}
+.vergleich .genommen{margin:-.4em 0 -.4em .6em}
+.vergleich li{display:grid;gap:var(--space-3);padding-block:var(--space-5);border-top:1px solid var(--line)}
+.vergleich b{font-size:2.3rem;line-height:1.15;font-weight:var(--w,700);white-space:nowrap}
+.vergleich .ganz{grid-column:1/-1}
+.vergleich .ganz--vorher{border-top:0;padding-top:0}   /* gehört direkt zum Text darüber */
+.vergleich .ganz--satz{border-top:0;padding-top:0;color:var(--text-muted)}
+.kopf:has(+ .vergleich){margin-bottom:var(--space-5)}
+/* Kandidaten zurückhaltend, die gewählte Vorlage in Orange, Kante in Grün */
+.vergleich b{color:var(--text-muted)}
+.vergleich .wahl b,.vorlage .alt td{color:var(--emph)}
+
+/* Von der Vorlage zur eigenen Schrift */
+.vorlage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-7) var(--space-8);align-items:center;padding-block:var(--space-7);border-top:1px solid var(--line)}
+.vorlage h3{margin:0 0 var(--space-2)}
+.vorlage p{color:var(--text-muted);margin:0}
+.vorlage p + h3{margin-top:var(--space-6)}
+.vorlage table{width:100%;border-collapse:collapse;table-layout:fixed}
+.vorlage th{text-align:left;font-weight:500;width:5.5rem}
+.vorlage td{font:700 clamp(2.8rem,6.5vw,5.5rem)/1.3 Tektur;text-align:center;padding:0}
+.vorlage .neu td{font-family:var(--font-display);color:var(--accent)}
+@media (max-width:760px){.vorlage{grid-template-columns:1fr}}
+
+/* Ausprobieren */
+.tafel .zeichnung{height:clamp(9rem,30vw,21rem)}
+.wahl-zeile .input{flex:1 1 14rem;background:var(--bg)}
+
+/* Feinschliff */
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
+figcaption{margin-top:var(--space-4);font-size:var(--fs-small);color:var(--text-muted)}
+.abstaende{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-7) var(--space-6);margin-top:var(--space-7)}
+.abstaende .zeichnung{height:clamp(5rem,13vw,9rem)}
+.abstaende .luecke{stroke:var(--spark);stroke-width:16;stroke-linecap:round}
+.abstaende .zahl{font-family:var(--font-mono);color:var(--text)}
+.abstaende .reihe{grid-column:1/-1;margin:0 0 calc(var(--space-5) * -1);font-size:var(--fs-h3)}
+
+/* Zeichensatz */
+.satz{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.6rem,1fr));gap:var(--space-2)}
+.satz button{aspect-ratio:1;border:0;border-radius:var(--radius-s);background:none;color:var(--text);font:700 1.9rem/1 var(--font-display);cursor:pointer;transition:background var(--dur-fast),color var(--dur-fast)}
+.satz button:hover{background:var(--accent);color:var(--on-accent)}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo-filter"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
+
+<a class="logo" href="index.html" aria-label="Felix, zur Startseite">Felix<i aria-hidden="true"></i></a>
+<button class="theme-btn" id="theme-btn" aria-label="Farbschema wechseln">◐</button>
+
+<!-- Navbar Handy -->
+<button class="mnav-btn" id="mnav-btn" aria-label="Menü" aria-expanded="false" aria-controls="mnav"><span></span></button>
+<div class="mnav" id="mnav">
+  <div class="mnav-veil" id="mnav-veil"></div>
+  <svg class="mnav-blob" aria-hidden="true">
+    <path id="mnav-path"/><ellipse id="mnav-glob" rx="0" ry="0"/><g id="mnav-drops"></g>
+    <g id="mnav-sats"></g>
+  </svg>
+  <div class="mnav-inner">
+    <nav aria-label="Hauptnavigation" id="mnav-list"></nav>
+    <div class="mnav-extra"><button type="button" id="mnav-theme">◐ Hell / Dunkel</button></div>
+  </div>
+</div>
+
+<main>
+
+  <section class="start" id="start">
+    <div class="container">
+      <p class="label">Die Schrift dieser Website</p>
+      <h1 id="titel">Kante</h1>
+      <p class="lead">Jede Überschrift hier ist in einer Schrift gesetzt, die eigens für diese Seite entstanden ist. Sie besteht aus geraden Linien und einem Python-Skript.</p>
+      <a class="btn btn--primary" href="#ausprobieren">Selbst ausprobieren</a>
+    </div>
+  </section>
+
+  <!-- Navbar Desktop -->
+  <div class="nav-dock">
+    <nav class="nav-stage" aria-label="Hauptnavigation">
+      <div class="nav-goo" id="nav-goo" aria-hidden="true">
+        <svg class="nav-bar" width="520" height="100"><path id="nav-bar-path"/></svg>
+        <svg class="nav-panel" id="nav-panel" width="260" height="300"><path id="nav-panel-path"/></svg>
+      </div>
+      <div class="nav-items" id="nav-items"></div>
+      <div class="nav-sub" id="nav-sub"></div>
+    </nav>
+  </div>
+
+  <section id="suche">
+    <div class="container">
+      <div class="kopf">
+        <h2>Vorher war sie weich</h2>
+        <p>Die erste Überschrift war in <a class="link" href="https://fonts.google.com/specimen/Fraunces" target="_blank" rel="noopener">Fraunces</a> gesetzt. Neben all den Tropfen und Klecksen fehlte der Gegensatz: etwas Hartes, Trockenes.</p>
+      </div>
+      <ul class="vergleich">
+        <li class="ganz ganz--vorher"><b style="font-family:Fraunces;--w:600">Ich baue Dinge.</b></li>
+        <li class="ganz ganz--satz">Also testete ich sieben kantige Schriftarten im Vergleich:</li>
+        <li><span class="label"><a class="link" href="https://fonts.google.com/specimen/Archivo+Black" target="_blank" rel="noopener">Archivo Black</a></span><b style="font-family:'Archivo Black';--w:400">Ich baue Dinge.</b></li>
+        <li><span class="label"><a class="link" href="https://fonts.google.com/specimen/Big+Shoulders" target="_blank" rel="noopener">Big Shoulders</a></span><b style="font-family:'Big Shoulders Display';--w:800">Ich baue Dinge.</b></li>
+        <li class="wahl"><span class="label"><a class="link" href="https://fonts.google.com/specimen/Tektur" target="_blank" rel="noopener">Tektur</a> <span class="genommen" role="img" aria-label="Genommen" title="Genommen"></span></span><b style="font-family:Tektur">Ich baue Dinge.</b></li>
+        <li><span class="label"><a class="link" href="https://fonts.google.com/specimen/Chakra+Petch" target="_blank" rel="noopener">Chakra Petch</a></span><b style="font-family:'Chakra Petch'">Ich baue Dinge.</b></li>
+        <li><span class="label"><a class="link" href="https://fonts.google.com/specimen/Space+Mono" target="_blank" rel="noopener">Space Mono</a></span><b style="font-family:'Space Mono';font-size:1.9rem">Ich baue Dinge.</b></li>
+        <li><span class="label"><a class="link" href="https://fonts.google.com/specimen/Anton" target="_blank" rel="noopener">Anton</a></span><b style="font-family:Anton;--w:400">Ich baue Dinge.</b></li>
+        <li><span class="label"><a class="link" href="https://fonts.google.com/specimen/Silkscreen" target="_blank" rel="noopener">Silkscreen</a></span><b style="font-family:Silkscreen;font-size:1.7rem">Ich baue Dinge.</b></li>
+      </ul>
+      <div class="vorlage">
+        <div>
+          <h3>Tektur war die Vorlage</h3>
+          <p><a class="link" href="https://fonts.google.com/specimen/Tektur" target="_blank" rel="noopener">Tektur</a> besteht aus geraden Linien mit schrägen Ecken und wirkt wie gefräst. Das passt zu einer Seite über 3D-Druck und Selbstgebautes.</p>
+          <h3>Warum dann noch selbst bauen?</h3>
+          <p>Ich wollte mich schon immer damit auseinandersetzen, wie eine Schrift funktioniert. Jetzt war der Zeitpunkt gekommen, selbst eine zu designen. Von Tektur kommt die Idee, die Formen sind neu und strenger.</p>
+        </div>
+        <table>
+          <tr class="alt"><th scope="row" class="label">Tektur</th><td>A</td><td>D</td><td>M</td><td>W</td></tr>
+          <tr class="neu"><th scope="row" class="label">Kante</th><td>A</td><td>D</td><td>M</td><td>W</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="flaeche" id="aufbau">
+    <div class="container">
+      <div class="kopf">
+        <h2>So entsteht ein a</h2>
+        <p>Kein Buchstabe ist von Hand gezeichnet. Im Skript steht nur, welche Punkte verbunden werden. Den Rest rechnet es aus.</p>
+      </div>
+      <ol class="schritte">
+        <li><svg class="zeichnung" id="schritt-1" role="img" aria-label="Das Gerüst des Buchstabens a: sechs Punkte, verbunden durch eine Linie"></svg><h3>Gerüst</h3><p>Sechs Punkte auf einem Raster, verbunden durch einen einzigen Linienzug.</p></li>
+        <li><svg class="zeichnung" id="schritt-2" role="img" aria-label="Das a mit fester Strichdicke und spitzen Ecken"></svg><h3>Strich</h3><p>Um die Linie legt sich ein Strich, überall gleich dick: 150 Einheiten.</p></li>
+        <li><svg class="zeichnung" id="schritt-3" role="img" aria-label="Das fertige a mit abgeschrägten Ecken"></svg><h3>Fase</h3><p>Zum Schluss werden die äußeren Ecken schräg gekappt, wie bei einem gefrästen Teil.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="ausprobieren">
+    <div class="container">
+      <div class="kopf">
+        <h2>Probier sie aus</h2>
+        <p>Tippe ein Wort und wähle, wie dick es sein soll.</p>
+      </div>
+      <div class="tafel">
+        <svg class="zeichnung" id="tafel" role="img" aria-label="Dein Wort in der Schrift Kante"></svg>
+        <div class="wahl-zeile">
+          <input class="input" id="wort" type="text" maxlength="16" value="Kante" placeholder="Dein Wort" aria-label="Dein Wort" autocomplete="off" spellcheck="false">
+          <div class="auswahl" id="dicken" role="group" aria-label="Strichdicke">
+            <button type="button" data-dicke="50" aria-pressed="false">Dünn</button>
+            <button type="button" data-dicke="100" aria-pressed="false">Normal</button>
+            <button type="button" data-dicke="150" aria-pressed="true">Fett</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flaeche" id="umlaute">
+    <div class="container zwei">
+      <div class="kopf">
+        <h2>Ein Strich statt zwei Punkten</h2>
+        <p>Auf ä, ö und ü saßen zuerst zwei Punkte. Jetzt liegt dort ein kurzer Strich mit runden Enden, wie in der Handschrift. Rund ist in dieser Schrift sonst nur der Punkt.</p>
+      </div>
+      <div class="paar">
+        <figure><svg class="zeichnung" id="ae-alt" role="img" aria-label="ä mit zwei Punkten"></svg><figcaption>Zuerst</figcaption></figure>
+        <figure class="wahl"><svg class="zeichnung" id="ae-neu" role="img" aria-label="ä mit waagrechtem Strich"></svg><figcaption>Jetzt <span class="genommen" role="img" aria-label="Genommen" title="Genommen"></span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="abstaende">
+    <div class="container">
+      <div class="kopf">
+        <h2>Die Luft dazwischen</h2>
+        <p>Drei Anläufe hat es gebraucht, bis die Abstände stimmten. Bei „Fe“ oder „li“ klaffte eine Lücke, obwohl jeder Buchstabe gleich viel Platz bekam. Erst gab es für solche Paare Werte von Hand. Jetzt misst das Skript selbst: An der engsten Stelle liegen zwei Buchstaben immer 40 Einheiten auseinander, bei allen 4900 Paaren.</p>
+      </div>
+      <div class="abstaende" id="paare"></div>
+    </div>
+  </section>
+
+  <section class="flaeche" id="zeichensatz">
+    <div class="container">
+      <div class="kopf">
+        <h2>Alle <span id="anzahl">94</span> Zeichen</h2>
+        <p>Klick auf ein Zeichen, um es oben groß zu sehen.</p>
+      </div>
+      <div class="satz" id="satz"></div>
+      <div class="ende"><a class="btn" href="index.html">Zur Startseite</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container"><span>© 2026 Felix</span><span><a class="link link--auf-akzent" href="#start">Nach oben</a> · <a class="link link--auf-akzent" href="datenschutz.html">Datenschutz</a></span></div>
+</footer>
+
+<script src="js/menue.js?v=10"></script>
+<script src="js/kante.js"></script>
+<script>
+(async () => {
+  const daten = await (await fetch('fonts/kante-skelett.json?v=15')).json(), K = Kante(daten), $ = id => document.getElementById(id);
+  const punkte = (b, x, r) => b.punkte.map(p => `<circle class="pu" cx="${p[0] + x}" cy="${-p[1]}" r="${r}"/>`).join('');
+  const flaeche = (b, x = 0) => `<path class="fl" d="${K.flaeche(b, x)}"/>`, linie = (b, x = 0) => `<path class="li" d="${K.geruest(b, x)}"/>`;
+
+  /* Start: Gerüst genau über dem gesetzten Wort */
+  const titel = K.setze('Kante');
+  $('titel').insertAdjacentHTML('beforeend', `<svg viewBox="0 -1000 ${titel.breite} 1280" style="width:${titel.breite / 1000}em" aria-hidden="true"><g class="rand">${titel.teile.map(t => linie(t.bild, t.x)).join('')}</g>${titel.teile.map(t => linie(t.bild, t.x) + punkte(t.bild, t.x, 22)).join('')}</svg>`);
+
+  /* Drei Schritte */
+  const bild = (id, b, inhalt, oben = 700) => { const s = $(id); s.setAttribute('viewBox', `0 ${-oben} ${b.vor} ${oben + 110}`); s.innerHTML = inhalt; };
+  const roh = K.zeichne('a', { fase: 0 }), a = K.zeichne('a');
+  bild('schritt-1', a, linie(a) + punkte(a, 0, 20));
+  bild('schritt-2', roh, flaeche(roh) + `<g style="--emph:var(--surface-alt)">${linie(roh)}</g>`);
+  bild('schritt-3', a, flaeche(a));
+
+  /* Umlaut früher und heute */
+  const alt = K.zeichne([daten.zeichen.a[0], [...daten.zeichen.a[1], ['dot', .8, 6.6], ['dot', 2.8, 6.6]]]);
+  bild('ae-alt', alt, flaeche(alt), 900); $('ae-alt').classList.add('blass');
+  bild('ae-neu', K.zeichne('ä'), flaeche(K.zeichne('ä')), 900);
+
+  /* Abstände: links der Lücke und rechts davon der engste Punkt */
+  const paar = (wort, ausgleich) => {
+    const { teile: [l, r], breite } = K.setze(wort, null, ausgleich), e = K.engste(l.bild, r.bild, r.x - l.x);
+    return `<figure${ausgleich ? ' class="wahl"' : ''}><svg class="zeichnung${ausgleich ? '' : ' blass'}" viewBox="0 -820 ${breite} 910" preserveAspectRatio="xMinYMid meet" role="img" aria-label="${wort}, Abstand ${Math.round(e.weite)}">${flaeche(l.bild, l.x)}${flaeche(r.bild, r.x)}<path class="luecke" d="M${e.von[0]} ${-e.von[1]}L${e.bis[0]} ${-e.bis[1]}"/></svg><figcaption>Abstand <span class="zahl">${Math.round(e.weite)}</span></figcaption></figure>`;
+  };
+  const woerter = ['Fe', 'li', 'To'];
+  $('paare').innerHTML = [['Gleich viel Platz für jeden', false], ['Gemessen <span class="genommen" role="img" aria-label="Genommen" title="Genommen"></span>', true]].map(([t, an]) => `<h3 class="reihe">${t}</h3>` + woerter.map(w => paar(w, an)).join('')).join('');
+
+  /* Ausprobieren */
+  const wort = $('wort'), dicken = [...$('dicken').children];
+  function zeige() {
+    const dicke = +dicken.find(b => b.getAttribute('aria-pressed') === 'true').dataset.dicke;
+    const wie = { dicke, fase: K.standard.fase * dicke / K.standard.dicke };   // Ecken wachsen mit der Strichdicke
+    let satz = K.setze(wort.value.trim(), wie);
+    if (!satz.teile.length) satz = K.setze('Kante', wie);
+    $('tafel').setAttribute('viewBox', `0 -960 ${satz.breite} 1220`);
+    $('tafel').innerHTML = satz.teile.map(z => flaeche(z.bild, z.x)).join('');
+  }
+  wort.addEventListener('input', zeige);
+  dicken.forEach(b => b.addEventListener('click', () => { dicken.forEach(x => x.setAttribute('aria-pressed', x === b)); zeige(); }));
+  zeige();
+
+  /* Zeichensatz */
+  const art = z => /\p{L}/u.test(z) ? 0 : /\d/.test(z) ? 1 : 2, alle = Object.keys(daten.zeichen).sort((x, y) => art(x) - art(y));   // JSON stellt Ziffern nach vorn
+  $('anzahl').textContent = alle.length;
+  $('satz').append(...alle.map(z => Object.assign(document.createElement('button'), { type: 'button', textContent: z, ariaLabel: `${z} oben ausprobieren` })));
+  $('satz').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    wort.value = b.textContent; zeige();
+    $('ausprobieren').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+  if (location.hash.length > 1) document.querySelector(location.hash)?.scrollIntoView();   // Inhalte kamen erst nach dem Laden dazu
+})();
+</script>
+</body>
+</html>
